@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>live-translator — control panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/panel.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>live-translator</h1>
+          <p class="sub">Zoom ↔ stream captions · EN ⇄ JA</p>
+        </div>
+        <button id="toggle" class="toggle" disabled>Start session</button>
+      </header>
+
+      <section class="grid">
+        <article class="card" data-channel="outbound">
+          <header class="card-head">
+            <div>
+              <h2>Your mic</h2>
+              <p class="sub">English → Japanese · bottom block</p>
+            </div>
+            <span class="pill" data-role="pill">idle</span>
+          </header>
+          <select data-role="device" aria-label="Microphone input device"></select>
+          <div class="meter"><div class="meter-fill" data-role="meter"></div></div>
+          <p class="partial" data-role="partial">&nbsp;</p>
+        </article>
+
+        <article class="card" data-channel="inbound">
+          <header class="card-head">
+            <div>
+              <h2>Zoom audio</h2>
+              <p class="sub">Japanese → English · top block · via BlackHole</p>
+            </div>
+            <span class="pill" data-role="pill">idle</span>
+          </header>
+          <select data-role="device" aria-label="Zoom loopback input device"></select>
+          <div class="meter"><div class="meter-fill" data-role="meter"></div></div>
+          <p class="partial" data-role="partial">&nbsp;</p>
+        </article>
+      </section>
+
+      <section class="card">
+        <header class="card-head">
+          <h2>Overlay</h2>
+          <div class="linkrow">
+            <code id="overlay-url"></code>
+            <button id="copy-url" class="ghost">Copy</button>
+            <a class="ghost" id="demo-link" target="_blank" rel="noopener">Demo&nbsp;↗</a>
+          </div>
+        </header>
+        <div class="preview-frame">
+          <iframe id="preview" title="Overlay preview"></iframe>
+        </div>
+        <p class="hint">
+          Add this URL as an OBS <strong>Browser</strong> source sized to your canvas
+          (e.g. 1920 × 1080). Background is transparent.
+        </p>
+      </section>
+
+      <section class="card">
+        <header class="card-head"><h2>Live feed</h2></header>
+        <ol id="feed" class="feed">
+          <li class="feed-empty">Captions will appear here once a session is running.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="/panel.js"></script>
+  </body>
+</html>

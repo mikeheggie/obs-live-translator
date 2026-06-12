@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>live-translator overlay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@800&family=Noto+Sans+JP:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/captions.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+      }
+      /* ?bg=1 — backdrop for previewing outside OBS */
+      body.show-bg {
+        background:
+          radial-gradient(120% 90% at 50% 10%, #3b4a63 0%, #16202f 60%, #0a0f17 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Them speaking Japanese → small JA original above, large EN translation below -->
+    <section class="cap-block cap-block--top" id="block-top">
+      <span class="cap-secondary" id="top-secondary"></span>
+      <span class="cap-primary" id="top-primary"></span>
+    </section>
+
+    <!-- Mike speaking English → large JA translation, small EN original beneath -->
+    <section class="cap-block cap-block--bottom" id="block-bottom">
+      <span class="cap-primary" id="bottom-primary"></span>
+      <span class="cap-secondary" id="bottom-secondary"></span>
+    </section>
+
+    <script src="/overlay.js"></script>
+  </body>
+</html>

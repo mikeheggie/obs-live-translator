@@ -1,0 +1,45 @@
+{
+  "name": "obs-live-translator",
+  "version": "0.1.0",
+  "description": "Live translated captions for streaming a video call through OBS (English ⇄ Japanese).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mike Heggie",
+  "homepage": "https://github.com/mikeheggie/obs-live-translator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikeheggie/obs-live-translator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mikeheggie/obs-live-translator/issues"
+  },
+  "keywords": [
+    "obs",
+    "captions",
+    "subtitles",
+    "translation",
+    "live-translation",
+    "zoom",
+    "streaming",
+    "openai",
+    "realtime",
+    "japanese"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --import tsx server/main.ts",
+    "dev": "node --watch --env-file-if-exists=.env --import tsx server/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.12",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
